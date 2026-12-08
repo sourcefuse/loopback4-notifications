@@ -177,7 +177,7 @@
     },
     "node-forge": "1.3.3",
     "lodash": "^4.17.21",
-    "undici": "7.29.0"
+    "undici": "7.30.5"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
