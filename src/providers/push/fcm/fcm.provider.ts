@@ -46,7 +46,7 @@ export class FcmProvider implements Provider<FcmNotification> {
   sendingPushToReceiverTokens(
     message: FcmMessage,
     generalMessageObj: GeneralMessage,
-  ) {
+  ): Promise<string | admin.messaging.BatchResponse>[] {
     const promises: Promise<string | admin.messaging.BatchResponse>[] = [];
     /**Partial<admin.messaging.MulticastMessage>
      * These are the registration tokens for all devices which this message
@@ -79,7 +79,10 @@ export class FcmProvider implements Provider<FcmNotification> {
     return promises;
   }
 
-  sendingPushToTopics(message: FcmMessage, generalMessageObj: GeneralMessage) {
+  sendingPushToTopics(
+    message: FcmMessage,
+    generalMessageObj: GeneralMessage,
+  ): Promise<string | admin.messaging.BatchResponse>[] {
     const promises: Promise<string | admin.messaging.BatchResponse>[] = [];
     const topics = message.receiver.to.filter(
       item => item.type === FcmSubscriberType.FCMTopic,
@@ -109,7 +112,7 @@ export class FcmProvider implements Provider<FcmNotification> {
   sendingPushToConditions(
     message: FcmMessage,
     generalMessageObj: GeneralMessage,
-  ) {
+  ): Promise<string | admin.messaging.BatchResponse>[] {
     const promises: Promise<string | admin.messaging.BatchResponse>[] = [];
     const conditions = message.receiver.to.filter(
       item => item.type === FcmSubscriberType.FCMCondition,

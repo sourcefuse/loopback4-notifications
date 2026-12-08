@@ -50,16 +50,13 @@ export class TwilioProvider implements Provider<TwilioNotification> {
             mediaUrl: message.mediaUrl,
           };
 
-          // eslint-disable-next-line no-unused-expressions
-          isSMS &&
-            this.twilioConfig?.smsStatusCallback &&
-            (twilioMsgObj.statusCallback =
-              this.twilioConfig?.smsStatusCallback);
+          if (isSMS && this.twilioConfig?.smsStatusCallback) {
+            twilioMsgObj.statusCallback = this.twilioConfig.smsStatusCallback;
+          }
 
-          // eslint-disable-next-line no-unused-expressions
-          !receiver.type &&
-            this.twilioConfig?.waStatusCallback &&
-            (twilioMsgObj.statusCallback = this.twilioConfig?.waStatusCallback);
+          if (!receiver.type && this.twilioConfig?.waStatusCallback) {
+            twilioMsgObj.statusCallback = this.twilioConfig.waStatusCallback;
+          }
 
           return this.twilioService.messages.create(twilioMsgObj);
         });
