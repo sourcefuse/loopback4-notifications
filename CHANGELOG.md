@@ -1,3 +1,93 @@
+## Release [v12.0.0](https://github.com/sourcefuse/loopback4-notifications/compare/v11.0.1..v12.0.0) December 14, 2026
+Welcome to the December 14, 2026 release of loopback4-notifications. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-notifications/issues/332) :- [chore(deps)!: compile with typescript 7 and support node 26 ](https://github.com/sourcefuse/loopback4-notifications/commit/10a2d8aa20f69780a7be9788d96ca70ad2d789fd) was commited on December 8, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * chore(deps): compile with typescript 7 and support node 26
+      
+      - move dev tooling to @loopback/build 13 with typescript 7 (@typescript/native). 
+      
+      - typescript is aliased to the typescript 6 api for eslint and editors. pin
+      
+      - typescript-eslint to ~8.72.2 and move @types/node to 22. add explicit return
+      
+      - types in the fcm provider for TS2883. add socket.io-client to tsconfig types. 
+      
+      - rewrite the twilio &amp;&amp; expressions as if statements. no behaviour change.
+      
+      - add node 26 to engines (22 || 24 || 26) and the ci matrix. runtime stays on
+      
+      - loopback 7.
+      
+      - add src/release_notes/ to .eslintignore, since typescript-eslint fails to parse
+      
+      - js files outside the ts project.
+      
+      - GH-332
+      
+      - BREAKING CHANGE: Yes
+      
+      - * fix(deps): fix trivy
+      
+      - relock with npm audit fix and bump the undici override from 7.29.0 to 7.30.5. 
+      
+      - this clears the high and critical trivy findings in body-parser,
+      
+      - brace-expansion, cross-spawn, fast-uri, handlebars, js-yaml, proxy-addr,
+      
+      - msgpack5 and undici. the lockfile is generated with npm 10 so npm ci works on
+      
+      - npm 10 and 11.
+      
+      - GH-332
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-notifications/issues/302) :- [fix(ci-cd): bump github actions to node 24 runtimes ](https://github.com/sourcefuse/loopback4-notifications/commit/330b9641571a76d92de1fd56d961c308ceae3c7b) was commited on August 19, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * fix(ci-cd): bump github actions to node 24 runtimes
+      
+      - Clears the &#34;Node.js 20 is deprecated&#34; GitHub Actions annotation by moving every
+      
+      - first-party action pin to a major whose action.yml declares using: node24.
+      
+      - * main.yaml: actions/checkout v4 -&gt; v5, actions/setup-node v4 -&gt; v5
+      
+      - * release.yaml: actions/checkout v4 -&gt; v5, actions/setup-node v4 -&gt; v5,
+      
+      -  node-version 22 -&gt; 24 (also drops the stale UPDATED to v4 comment)
+      
+      - * sync-docs.yaml: both actions/checkout pins v4 -&gt; v5
+      
+      - * trivy.yaml: actions/checkout v4 -&gt; v5
+      
+      - * main.yaml test matrix [22, 24] left unchanged so Node 22 coverage is kept
+      
+      - * aquasecurity/trivy-action left SHA-pinned and untouched
+      
+      - GH-302
+      
+      - * fix(deps): fix trivy
+      
+      - Regenerate package-lock.json from scratch and apply npm audit fix to clear 
+      
+      - vulnerabilities reported by the Trivy scan.
+      
+      - GH-302
+      
+      - * fix(deps): sync package-lock for npm ci
+      
+      - Regenerate the lockfile so nested @types/node entries required by
+      
+      - @loopback/build are present. npm ci rejected the previous lock as out of sync
+      
+      - with package.json. Verified with npm ci under npm 10 and 11.
+      
+      - GH-302
+      
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v11.0.1](https://github.com/sourcefuse/loopback4-notifications/compare/v11.0.0..v11.0.1) August 11, 2026
 Welcome to the August 11, 2026 release of loopback4-notifications. There are many updates in this version that we hope you will like, the key highlights include:
 
