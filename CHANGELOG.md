@@ -1,3 +1,26 @@
+## Release [v12.1.0](https://github.com/sourcefuse/loopback4-notifications/compare/v12.0.0..v12.1.0) December 22, 2026
+Welcome to the December 22, 2026 release of loopback4-notifications. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-notifications/issues/335) :- [feat(deps): move to loopback 8 ](https://github.com/sourcefuse/loopback4-notifications/commit/23f966458e244a22b39c3cb00395890bb2a49d0b) was commited on December 21, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - Bump the LoopBack runtime dependencies to the LoopBack 8 line:
+      
+      - @loopback/core ^8.0.0, @loopback/boot ^9.0.0, @loopback/context ^9.0.0 and
+      
+      - @loopback/rest ^16.0.0.
+      
+      - LoopBack 8 packages still declare peer @loopback/core ^7 and peer
+      
+      - @loopback/repository ^8, so the dev tree overrides @loopback/core to the direct
+      
+      - dependency and @loopback/repository to ^9.0.0 to keep a single copy of each.
+      
+      - GH-335
+      
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v12.0.0](https://github.com/sourcefuse/loopback4-notifications/compare/v11.0.1..v12.0.0) December 14, 2026
 Welcome to the December 14, 2026 release of loopback4-notifications. There are many updates in this version that we hope you will like, the key highlights include:
 
